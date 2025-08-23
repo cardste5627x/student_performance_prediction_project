@@ -19,7 +19,7 @@ st.title("🎓 Student Performance Prediction using ML Models")
 uploaded_file = st.file_uploader("📂 Upload your student CSV file", type=["csv"])
 if uploaded_file:
     df = pd.read_csv(uploaded_file)
-
+    st.write(df.head())
     # Step 1: Create binary label
     df['Result'] = df['G3'].apply(lambda x: 1 if x >= 10 else 0)
 
@@ -124,4 +124,5 @@ if uploaded_file:
 else:
     st.warning("Please upload a dataset to begin.")
         
+
         
